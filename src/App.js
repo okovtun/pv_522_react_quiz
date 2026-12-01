@@ -2,6 +2,8 @@
 import './App.css';
 import { useState } from 'react';
 import Question from './components/Question';
+import ProgressBar from './components/ProgressBar';
+import Result from './components/Result'
 
 const questions = 
 	[
@@ -83,15 +85,25 @@ function App()
 {
 	const [step, setStep] = useState(0);
 	const question = questions[step];
+	let [correctAnswers, setCorrectAnswers] = useState(0);
 
 	const onClickAnswer = (answer) =>
 	{
-		if(step < questions.length-1)setStep(step + 1);
+		console.log(answer);
+		if (answer == questions[step].correct_answer) setCorrectAnswers(correctAnswers + 1);
+		//if (step < questions.length - 1)
+			setStep(step + 1);
 	}
 
 	return (
 		<main>
-			<Question question={question} onClickAnswer={ onClickAnswer } />
+			<ProgressBar percent={step / (questions.length) * 100} />
+			<h2>Правильных ответов: { correctAnswers }</h2>
+			{
+				step < questions.length ?
+					<Question question={question} onClickAnswer={onClickAnswer} />
+					: <Result correctAnswers={correctAnswers} total={ questions.length } />
+			}
 		</main>
 	);
 }
